@@ -50,6 +50,12 @@ foreach ($d in $decks) {
         continue
     }
 
+    $htmlContent = Get-Content -Path $htmlFile -Raw -Encoding UTF8
+    if ($htmlContent -match '<object[^>]+application/pdf|<iframe[^>]+src="[^"]*\.pdf') {
+        Write-Host "OMITIDO: $htmlFile es un visor de PDF nativo; se protege el PDF existente." -ForegroundColor Yellow
+        continue
+    }
+
     $htmlUri = "file:///" + ($htmlFile -replace '\\', '/')
 
     $chromeArgs = @(
