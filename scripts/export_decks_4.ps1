@@ -17,8 +17,8 @@ Start-Process -FilePath $chromePath -ArgumentList @(
 Copy-Item $canonicalPdf "C:\Users\SDVP\Downloads\04_Commercial_Capabilities_Deck.pdf" -Force
 
 # 2. Harry and David Deck
-$hdHtml = "C:\Users\SDVP\Documents\GitHub\presentaciones-ejecutivas\00-Executive-Decks-EN\04-Commercial-Capabilities-Deck-Harry-and-David\index.html"
-$hdPdf = "C:\Users\SDVP\Documents\GitHub\presentaciones-ejecutivas\00-Executive-Decks-EN\04-Commercial-Capabilities-Deck-Harry-and-David\04_Commercial_Capabilities_Deck_Harry_and_David.pdf"
+$hdHtml = "C:\Users\SDVP\Documents\GitHub\presentaciones-ejecutivas\01-Propuestas-Comerciales\Seasonal-Contact-Center\Commercial-Capabilities-Deck-Harry-and-David\index.html"
+$hdPdf = "C:\Users\SDVP\Documents\GitHub\presentaciones-ejecutivas\01-Propuestas-Comerciales\Seasonal-Contact-Center\Commercial-Capabilities-Deck-Harry-and-David\04_Commercial_Capabilities_Deck_Harry_and_David.pdf"
 $hdUri = "file:///" + ($hdHtml -replace '\\', '/')
 
 Write-Host "Compiling Harry & David Deck..." -ForegroundColor Cyan

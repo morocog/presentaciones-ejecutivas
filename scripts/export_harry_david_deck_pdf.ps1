@@ -1,6 +1,6 @@
 ﻿$scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $vaultPath = Split-Path -Parent $scriptDir
-$deckDir = Join-Path $vaultPath "00-Executive-Decks-EN\04-Commercial-Capabilities-Deck-Harry-and-David"
+$deckDir = Join-Path $vaultPath "01-Propuestas-Comerciales\Seasonal-Contact-Center\Commercial-Capabilities-Deck-Harry-and-David"
 $htmlFile = Join-Path $deckDir "index.html"
 $outputPdf = Join-Path $deckDir "04_Commercial_Capabilities_Deck_Harry_and_David.pdf"
 $downloadsPdf = "C:\Users\SDVP\Downloads\04_Commercial_Capabilities_Deck_Harry_and_David.pdf"
