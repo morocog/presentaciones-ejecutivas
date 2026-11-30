@@ -10,9 +10,12 @@ if (-not (Test-Path $chromePath)) {
 Write-Host "Starting batch compilation of 16:9 executive PDFs in English..." -ForegroundColor Cyan
 Write-Host "Compiler browser: $chromePath" -ForegroundColor DarkCyan
 
-# Note: Deck 01 (01-Telat-AI-Solutions) is a native PDF with an HTML viewer wrapper;
-# do NOT compile its index.html or it will overwrite 01_Telat_AI_Solutions.pdf.
 $decks = @(
+    @{
+        Name = "Deck 01 - Telat AI Solutions"
+        Dir = "01-Telat-AI-Solutions"
+        Pdf = "01_Telat_AI_Solutions.pdf"
+    },
     @{
         Name = "Deck 02 - Operations Driven by Intelligence"
         Dir = "02-Operations-Driven-by-Intelligence"

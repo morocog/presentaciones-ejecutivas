@@ -1,59 +1,948 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Telat AI Solutions · Executive Presentation</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Telat AI Solutions &amp; Operational Analytics · Telat Group</title>
+
+  <!-- Google Fonts: Bricolage Grotesque (headlines & impact numbers) and DM Sans (body, bullets & step titles) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS v3 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandNaranja: '#EB5B27',
+            brandCeleste: '#2079C8',
+            navyDark: '#14295C',
+            ivoryBg: '#F6F4F0',
+          },
+          fontFamily: {
+            sans: ['"DM Sans"', 'sans-serif'],
+            display: ['"Bricolage Grotesque"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
   <style>
-    body {
-      font-family: 'Montserrat', sans-serif;
+    * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      background-color: #0F172A;
-      color: #F8FAFC;
-      height: 100vh;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background-color: #0E1726;
+      color: #111827;
+      font-family: 'DM Sans', sans-serif;
       overflow: hidden;
       display: flex;
-      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      -webkit-font-smoothing: antialiased;
     }
-    .font-subheading { font-family: 'DM Sans', sans-serif; }
+
+    /* Canonical 1920x1080 container (16:9 Full HD) */
+    .viewport-scaler {
+      width: 1920px;
+      height: 1080px;
+      position: relative;
+      flex-shrink: 0;
+      transform-origin: center center;
+    }
+
+    .slide {
+      width: 1920px;
+      height: 1080px;
+      position: absolute;
+      inset: 0;
+      box-sizing: border-box;
+      padding: 96px 120px 64px 120px;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      background-color: #F6F4F0;
+      overflow: hidden;
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    .slide-dark {
+      background-color: #14295C !important;
+      color: #FFFFFF !important;
+    }
+
+    /* Interactive on-screen floating navigation */
+    #nav-controls {
+      position: fixed;
+      bottom: 2rem;
+      right: 2.5rem;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      padding: 0.5rem 0.9rem;
+      border-radius: 9999px;
+      box-shadow: 0 12px 24px -4px rgba(0, 0, 0, 0.15);
+      backdrop-filter: blur(10px);
+    }
+
+    .nav-btn {
+      width: 2.6rem;
+      height: 2.6rem;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #F1F5F9;
+      color: #334155;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .nav-btn:hover {
+      background: #2079C8;
+      color: #FFFFFF;
+    }
+
+    #slide-indicator {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #64748B;
+      padding: 0 0.5rem;
+    }
+
+    /* Strict 16:9 PDF print rules (1920x1080 @ 96DPI -> 1440x810 pt) */
+    @media print {
+      @page {
+        size: 1920px 1080px;
+        margin: 0;
+      }
+
+      *, *:before, *:after {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html, body {
+        width: 1920px !important;
+        height: 1080px !important;
+        background: #F6F4F0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        display: block !important;
+      }
+
+      #nav-controls {
+        display: none !important;
+      }
+
+      .viewport-scaler {
+        transform: none !important;
+        width: 1920px !important;
+        height: auto !important;
+        position: static !important;
+        display: block !important;
+      }
+
+      .slide {
+        display: flex !important;
+        position: relative !important;
+        width: 1920px !important;
+        height: 1080px !important;
+        page-break-after: always !important;
+        break-after: page !important;
+        box-sizing: border-box !important;
+        padding: 96px 120px 64px 120px !important;
+        overflow: hidden !important;
+      }
+
+      .slide:last-of-type, .slide:last-child {
+        page-break-after: auto !important;
+        break-after: auto !important;
+      }
+
+      .slide-dark {
+        background-color: #14295C !important;
+      }
+    }
   </style>
 </head>
-<body class="flex flex-col h-screen">
-  <!-- Top Navigation Header -->
-  <header class="bg-slate-900 border-b border-slate-800 px-6 py-3 flex items-center justify-between flex-shrink-0">
-    <div class="flex items-center gap-3">
-      <img src="https://telat.mx/assets/img/logo.png" alt="Telat Group" class="h-8 w-auto">
-      <div class="h-5 w-[1px] bg-slate-700"></div>
-      <div>
-        <h1 class="font-subheading text-sm font-bold text-white tracking-wide">Telat AI Solutions</h1>
-        <p class="text-[11px] text-slate-400">Quality Assurance, Operational AI & Real-Time Intelligence</p>
+
+<body>
+
+  <div class="viewport-scaler">
+
+    <!-- ==============================================================
+         SLIDE 1: EXECUTIVE COVER (DARK NAVY WITH TOP-RIGHT RINGS)
+         ============================================================== -->
+    <section class="slide slide-dark active" id="slide-1" data-slide="1">
+      <svg class="absolute top-0 right-0 w-[1920px] h-[1080px] pointer-events-none" viewBox="0 0 1920 1080" fill="none">
+        <circle cx="1730" cy="190" r="415" stroke="#EB5B27" stroke-width="70" fill="none" opacity="0.95" />
+        <circle cx="1730" cy="190" r="250" fill="#2079C8" opacity="0.95" />
+      </svg>
+
+      <div class="relative z-10">
+        <img src="assets/logo_telat_icon.png" alt="Telat Group" class="w-18 h-18 object-contain">
       </div>
-    </div>
-    <div class="flex items-center gap-3">
-      <a href="01_Telat_AI_Solutions.pdf" download="01_Telat_AI_Solutions.pdf" class="inline-flex items-center gap-2 bg-[#3284C6] hover:bg-[#2563EB] text-white text-xs font-semibold px-4 py-2 rounded-lg transition-colors shadow-sm">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-        Download Vector PDF
-      </a>
-      <a href="01_Telat_AI_Solutions.pdf" target="_blank" class="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium px-3 py-2 rounded-lg transition-colors border border-slate-700">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-        Open Raw PDF
-      </a>
-    </div>
-  </header>
 
-  <!-- PDF Viewport Frame -->
-  <main class="flex-1 w-full bg-slate-950 p-2 overflow-hidden flex items-center justify-center">
-    <object data="01_Telat_AI_Solutions.pdf#view=FitH" type="application/pdf" class="w-full h-full rounded-lg shadow-2xl border border-slate-800">
-      <iframe src="01_Telat_AI_Solutions.pdf#view=FitH" class="w-full h-full rounded-lg" frameborder="0">
-        <p class="text-slate-400 p-6 text-center">Your browser does not support inline PDFs. <a href="01_Telat_AI_Solutions.pdf" class="text-blue-400 underline">Download 01_Telat_AI_Solutions.pdf</a>.</p>
-      </iframe>
-    </object>
-  </main>
+      <div class="relative z-10 max-w-[1280px] my-auto space-y-8">
+        <h1 class="font-display font-extrabold text-white text-[118px] leading-[1.02] tracking-tight">
+          Smarter calls.<br>
+          Higher quality.<br>
+          Less manual work.
+        </h1>
+        <p class="font-sans text-white/85 text-[36px] max-w-[1100px] font-normal leading-[1.38]">
+          Four AI-powered solutions that help agents, supervisors, and quality teams achieve more in every customer interaction.
+        </p>
+      </div>
+
+      <div class="relative z-10 flex items-center gap-5 pt-8 border-t-2 border-white/20 flex-wrap">
+        <span class="px-9 py-4 rounded-full border-2 border-white/25 text-white/95 text-[28px] font-sans font-semibold bg-white/10 shadow-sm">
+          QA Engine
+        </span>
+        <span class="px-9 py-4 rounded-full border-2 border-white/25 text-white/95 text-[28px] font-sans font-semibold bg-white/10 shadow-sm">
+          Kai Assistant
+        </span>
+        <span class="px-9 py-4 rounded-full border-2 border-white/25 text-white/95 text-[28px] font-sans font-semibold bg-white/10 shadow-sm">
+          Note Generator
+        </span>
+        <span class="px-9 py-4 rounded-full border-2 border-white/25 text-white/95 text-[28px] font-sans font-semibold bg-white/10 shadow-sm">
+          AutoSummary Notes
+        </span>
+      </div>
+    </section>
+
+
+    <!-- ==============================================================
+         SLIDE 2: QA ENGINE (CORE VALUE)
+         ============================================================== -->
+    <section class="slide" id="slide-2" data-slide="2">
+      <div class="flex items-center gap-3.5 mb-2">
+        <span class="w-3.5 h-3.5 rounded-full bg-[#EB5B27]"></span>
+        <span class="font-sans font-bold text-[24px] tracking-wider text-[#EB5B27] uppercase">QA Engine</span>
+      </div>
+
+      <div class="flex items-center justify-between my-auto w-full gap-16">
+        <div class="flex-1 pr-8">
+          <h2 class="font-display font-extrabold text-slate-900 text-[80px] leading-[1.04] tracking-tight mb-6">
+            Every interaction evaluated,<br>
+            not just a sample.
+          </h2>
+          <p class="font-sans text-slate-600 text-[32px] leading-[1.38] mb-10 max-w-[1020px] font-normal">
+            QA Engine transcribes, analyzes, and scores voice and text interactions automatically, applying your own rubric and quality standards.
+          </p>
+
+          <div class="space-y-6">
+            <div class="flex items-center gap-5">
+              <div class="w-9 h-9 rounded-full bg-[#2079C8] text-white flex items-center justify-center flex-shrink-0 text-[18px] font-bold shadow-sm">
+                ✓
+              </div>
+              <span class="font-sans text-slate-800 text-[28px] font-medium leading-snug">
+                Full operational visibility instead of random sampling
+              </span>
+            </div>
+            <div class="flex items-center gap-5">
+              <div class="w-9 h-9 rounded-full bg-[#2079C8] text-white flex items-center justify-center flex-shrink-0 text-[18px] font-bold shadow-sm">
+                ✓
+              </div>
+              <span class="font-sans text-slate-800 text-[28px] font-medium leading-snug">
+                Critical deviations flagged the moment they happen
+              </span>
+            </div>
+            <div class="flex items-center gap-5">
+              <div class="w-9 h-9 rounded-full bg-[#2079C8] text-white flex items-center justify-center flex-shrink-0 text-[18px] font-bold shadow-sm">
+                ✓
+              </div>
+              <span class="font-sans text-slate-800 text-[28px] font-medium leading-snug">
+                Scores calibrated to your human auditors' exact criteria
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="w-[2px] h-[640px] bg-slate-300/80 flex-shrink-0"></div>
+
+        <div class="w-[480px] pl-4 flex flex-col justify-between h-[640px] flex-shrink-0">
+          <div>
+            <div class="font-display font-extrabold text-[106px] text-[#EB5B27] tracking-tight leading-none">
+              Up to 100%
+            </div>
+            <p class="font-sans text-[24px] text-slate-500 font-medium mt-3">of interactions evaluated</p>
+          </div>
+          <div class="h-[1px] bg-slate-300/80 my-4"></div>
+          <div>
+            <div class="font-display font-extrabold text-[106px] text-slate-900 tracking-tight leading-none">
+              28
+            </div>
+            <p class="font-sans text-[24px] text-slate-500 font-medium mt-3">rubric criteria scored on every call</p>
+          </div>
+          <div class="h-[1px] bg-slate-300/80 my-4"></div>
+          <div>
+            <div class="font-display font-extrabold text-[84px] text-slate-900 tracking-tight leading-none">
+              Instant
+            </div>
+            <p class="font-sans text-[24px] text-slate-500 font-medium mt-3">critical deviation detection</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3 pt-4 border-t border-slate-200">
+        <img src="assets/logo_telat_icon.png" alt="Telat" class="w-7 h-7 object-contain">
+        <span class="text-[20px] font-sans font-bold text-slate-400">Telat Group</span>
+      </div>
+    </section>
+
+
+    <!-- ==============================================================
+         SLIDE 3: QA ENGINE · HOW IT WORKS
+         ============================================================== -->
+    <section class="slide" id="slide-3" data-slide="3">
+      <div class="flex items-center gap-3.5 mb-2">
+        <span class="w-3.5 h-3.5 rounded-full bg-[#EB5B27]"></span>
+        <span class="font-sans font-bold text-[24px] tracking-wider text-[#EB5B27] uppercase">QA Engine · How It Works</span>
+      </div>
+
+      <div>
+        <h2 class="font-display font-extrabold text-slate-900 text-[64px] tracking-tight leading-tight mb-8">
+          From recording to insight in one place.
+        </h2>
+      </div>
+
+      <div class="flex items-center justify-between my-auto w-full gap-16">
+        <div class="w-[1080px] h-[560px] rounded-2xl border-2 border-slate-300/90 shadow-2xl overflow-hidden bg-slate-900 flex flex-col flex-shrink-0">
+          <div class="h-10 bg-slate-800/95 px-4 flex items-center gap-2.5 border-b border-slate-700/80 flex-shrink-0">
+            <span class="w-3.5 h-3.5 rounded-full bg-red-500/90"></span>
+            <span class="w-3.5 h-3.5 rounded-full bg-amber-500/90"></span>
+            <span class="w-3.5 h-3.5 rounded-full bg-emerald-500/90"></span>
+          </div>
+          <div class="flex-1 w-full overflow-hidden">
+            <img src="assets/img_4.jpg" alt="QA Engine Dashboard" class="w-full h-full object-cover object-top block">
+          </div>
+        </div>
+
+        <div class="w-[540px] space-y-10 pl-4 flex-shrink-0">
+          <div class="flex items-start gap-6">
+            <div class="w-14 h-14 rounded-full border-[2.5px] border-[#EB5B27] bg-transparent text-[#EB5B27] flex items-center justify-center font-display font-extrabold text-[28px] flex-shrink-0 mt-0.5">
+              1
+            </div>
+            <div>
+              <h4 class="font-sans font-bold text-[#14295C] text-[32px] leading-tight mb-2">Transcribe &amp; score</h4>
+              <p class="font-sans font-normal text-slate-700 text-[24px] leading-relaxed">
+                Every call is analyzed across audio quality, soft skills, and SOP adherence.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-6">
+            <div class="w-14 h-14 rounded-full border-[2.5px] border-[#EB5B27] bg-transparent text-[#EB5B27] flex items-center justify-center font-display font-extrabold text-[28px] flex-shrink-0 mt-0.5">
+              2
+            </div>
+            <div>
+              <h4 class="font-sans font-bold text-[#14295C] text-[32px] leading-tight mb-2">Track performance</h4>
+              <p class="font-sans font-normal text-slate-700 text-[24px] leading-relaxed">
+                Dashboards displaying scores, pass rates, and top coaching opportunities by team and campaign.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-6">
+            <div class="w-14 h-14 rounded-full border-[2.5px] border-[#EB5B27] bg-transparent text-[#EB5B27] flex items-center justify-center font-display font-extrabold text-[28px] flex-shrink-0 mt-0.5">
+              3
+            </div>
+            <div>
+              <h4 class="font-sans font-bold text-[#14295C] text-[32px] leading-tight mb-2">Coach with AI insights</h4>
+              <p class="font-sans font-normal text-slate-700 text-[24px] leading-relaxed">
+                Executive summaries pinpointing exactly where to focus agent training.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3 pt-4 border-t border-slate-200">
+        <img src="assets/logo_telat_icon.png" alt="Telat" class="w-7 h-7 object-contain">
+        <span class="text-[20px] font-sans font-bold text-slate-400">Telat Group</span>
+      </div>
+    </section>
+
+
+    <!-- ==============================================================
+         SLIDE 4: KAI ASSISTANT (CORE VALUE)
+         ============================================================== -->
+    <section class="slide" id="slide-4" data-slide="4">
+      <div class="flex items-center gap-3.5 mb-2">
+        <span class="w-3.5 h-3.5 rounded-full bg-[#EB5B27]"></span>
+        <span class="font-sans font-bold text-[24px] tracking-wider text-[#EB5B27] uppercase">Kai · AI Assistant</span>
+      </div>
+
+      <div class="flex items-center justify-between my-auto w-full gap-16">
+        <div class="flex-1 pr-8">
+          <h2 class="font-display font-extrabold text-slate-900 text-[80px] leading-[1.04] tracking-tight mb-6">
+            The right answer, in seconds,<br>
+            while the customer is on the line.
+          </h2>
+          <p class="font-sans text-slate-600 text-[32px] leading-[1.38] mb-10 max-w-[1020px] font-normal">
+            Kai is a real-time agent copilot. It surfaces the official procedure instantly and turns complex inquiries into clear steps.
+          </p>
+
+          <div class="space-y-6">
+            <div class="flex items-center gap-5">
+              <div class="w-9 h-9 rounded-full bg-[#2079C8] text-white flex items-center justify-center flex-shrink-0 text-[18px] font-bold shadow-sm">
+                ✓
+              </div>
+              <span class="font-sans text-slate-800 text-[28px] font-medium leading-snug">
+                Shorter handle times with direct, actionable answers
+              </span>
+            </div>
+            <div class="flex items-center gap-5">
+              <div class="w-9 h-9 rounded-full bg-[#2079C8] text-white flex items-center justify-center flex-shrink-0 text-[18px] font-bold shadow-sm">
+                ✓
+              </div>
+              <span class="font-sans text-slate-800 text-[28px] font-medium leading-snug">
+                Higher first-contact resolution through consistent procedures
+              </span>
+            </div>
+            <div class="flex items-center gap-5">
+              <div class="w-9 h-9 rounded-full bg-[#2079C8] text-white flex items-center justify-center flex-shrink-0 text-[18px] font-bold shadow-sm">
+                ✓
+              </div>
+              <span class="font-sans text-slate-800 text-[28px] font-medium leading-snug">
+                Responses grounded strictly in your approved knowledge base
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="w-[2px] h-[640px] bg-slate-300/80 flex-shrink-0"></div>
+
+        <div class="w-[480px] pl-4 flex flex-col justify-between h-[640px] flex-shrink-0">
+          <div>
+            <div class="font-display font-extrabold text-[106px] text-[#EB5B27] tracking-tight leading-none">
+              0.8s
+            </div>
+            <p class="font-sans text-[24px] text-slate-500 font-medium mt-3">to retrieve procedures and manuals</p>
+          </div>
+          <div class="h-[1px] bg-slate-300/80 my-4"></div>
+          <div>
+            <div class="font-display font-extrabold text-[106px] text-slate-900 tracking-tight leading-none">
+              1 click
+            </div>
+            <p class="font-sans text-[24px] text-slate-500 font-medium mt-3">to switch campaigns mid-shift</p>
+          </div>
+          <div class="h-[1px] bg-slate-300/80 my-4"></div>
+          <div>
+            <div class="font-display font-extrabold text-[84px] text-slate-900 tracking-tight leading-none">
+              Live
+            </div>
+            <p class="font-sans text-[24px] text-slate-500 font-medium mt-3">supervisor alerts pushed to every agent</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3 pt-4 border-t border-slate-200">
+        <img src="assets/logo_telat_icon.png" alt="Telat" class="w-7 h-7 object-contain">
+        <span class="text-[20px] font-sans font-bold text-slate-400">Telat Group</span>
+      </div>
+    </section>
+
+
+    <!-- ==============================================================
+         SLIDE 5: KAI ASSISTANT · HOW IT WORKS
+         ============================================================== -->
+    <section class="slide" id="slide-5" data-slide="5">
+      <div class="flex items-center gap-3.5 mb-2">
+        <span class="w-3.5 h-3.5 rounded-full bg-[#EB5B27]"></span>
+        <span class="font-sans font-bold text-[24px] tracking-wider text-[#EB5B27] uppercase">Kai · How It Works</span>
+      </div>
+
+      <div>
+        <h2 class="font-display font-extrabold text-slate-900 text-[64px] tracking-tight leading-tight mb-8">
+          Predictive search as you type. Guided prompts for complex cases.
+        </h2>
+      </div>
+
+      <div class="flex items-center justify-between my-auto w-full gap-16">
+        <div class="w-[1080px] h-[560px] rounded-2xl border-2 border-slate-300/90 shadow-2xl overflow-hidden bg-slate-900 flex flex-col flex-shrink-0">
+          <div class="h-10 bg-slate-800/95 px-4 flex items-center gap-2.5 border-b border-slate-700/80 flex-shrink-0">
+            <span class="w-3.5 h-3.5 rounded-full bg-red-500/90"></span>
+            <span class="w-3.5 h-3.5 rounded-full bg-amber-500/90"></span>
+            <span class="w-3.5 h-3.5 rounded-full bg-emerald-500/90"></span>
+          </div>
+          <div class="flex-1 w-full overflow-hidden">
+            <img src="assets/img_6.jpg" alt="Kai Assistant Copilot" class="w-full h-full object-cover object-top block">
+          </div>
+        </div>
+
+        <div class="w-[540px] space-y-10 pl-4 flex-shrink-0">
+          <div class="flex items-start gap-6">
+            <div class="w-14 h-14 rounded-full border-[2.5px] border-[#EB5B27] bg-transparent text-[#EB5B27] flex items-center justify-center font-display font-extrabold text-[28px] flex-shrink-0 mt-0.5">
+              1
+            </div>
+            <div>
+              <h4 class="font-sans font-bold text-[#14295C] text-[32px] leading-tight mb-2">Select the campaign</h4>
+              <p class="font-sans font-normal text-slate-700 text-[24px] leading-relaxed">
+                Agents see exactly what they need without losing sight of general policies.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-6">
+            <div class="w-14 h-14 rounded-full border-[2.5px] border-[#EB5B27] bg-transparent text-[#EB5B27] flex items-center justify-center font-display font-extrabold text-[28px] flex-shrink-0 mt-0.5">
+              2
+            </div>
+            <div>
+              <h4 class="font-sans font-bold text-[#14295C] text-[32px] leading-tight mb-2">Type or ask</h4>
+              <p class="font-sans font-normal text-slate-700 text-[24px] leading-relaxed">
+                Instant results as you type, or a full natural-language query for guided assistance.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-6">
+            <div class="w-14 h-14 rounded-full border-[2.5px] border-[#EB5B27] bg-transparent text-[#EB5B27] flex items-center justify-center font-display font-extrabold text-[28px] flex-shrink-0 mt-0.5">
+              3
+            </div>
+            <div>
+              <h4 class="font-sans font-bold text-[#14295C] text-[32px] leading-tight mb-2">Follow the steps</h4>
+              <p class="font-sans font-normal text-slate-700 text-[24px] leading-relaxed">
+                Clear diagnosis, numbered actions, and suggested phrasing for the customer.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3 pt-4 border-t border-slate-200">
+        <img src="assets/logo_telat_icon.png" alt="Telat" class="w-7 h-7 object-contain">
+        <span class="text-[20px] font-sans font-bold text-slate-400">Telat Group</span>
+      </div>
+    </section>
+
+
+    <!-- ==============================================================
+         SLIDE 6: NOTE GENERATOR (CORE VALUE)
+         ============================================================== -->
+    <section class="slide" id="slide-6" data-slide="6">
+      <div class="flex items-center gap-3.5 mb-2">
+        <span class="w-3.5 h-3.5 rounded-full bg-[#EB5B27]"></span>
+        <span class="font-sans font-bold text-[24px] tracking-wider text-[#EB5B27] uppercase">Note Generator</span>
+      </div>
+
+      <div class="flex items-center justify-between my-auto w-full gap-16">
+        <div class="flex-1 pr-8">
+          <h2 class="font-display font-extrabold text-slate-900 text-[80px] leading-[1.04] tracking-tight mb-6">
+            Every ticket in one live system.
+          </h2>
+          <p class="font-sans text-slate-600 text-[32px] leading-[1.38] mb-10 max-w-[1020px] font-normal">
+            Note Generator replaces scattered spreadsheets with a single platform to create, assign, and resolve tickets with real-time visibility across the entire team.
+          </p>
+
+          <div class="space-y-6">
+            <div class="flex items-center gap-5">
+              <div class="w-9 h-9 rounded-full bg-[#2079C8] text-white flex items-center justify-center flex-shrink-0 text-[18px] font-bold shadow-sm">
+                ✓
+              </div>
+              <span class="font-sans text-slate-800 text-[28px] font-medium leading-snug">
+                Faster assignment and resolution workflows
+              </span>
+            </div>
+            <div class="flex items-center gap-5">
+              <div class="w-9 h-9 rounded-full bg-[#2079C8] text-white flex items-center justify-center flex-shrink-0 text-[18px] font-bold shadow-sm">
+                ✓
+              </div>
+              <span class="font-sans text-slate-800 text-[28px] font-medium leading-snug">
+                Validated forms that keep operational data clean
+              </span>
+            </div>
+            <div class="flex items-center gap-5">
+              <div class="w-9 h-9 rounded-full bg-[#2079C8] text-white flex items-center justify-center flex-shrink-0 text-[18px] font-bold shadow-sm">
+                ✓
+              </div>
+              <span class="font-sans text-slate-800 text-[28px] font-medium leading-snug">
+                One-click Excel exports and filters by campaign, type, and status
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="w-[2px] h-[640px] bg-slate-300/80 flex-shrink-0"></div>
+
+        <div class="w-[480px] pl-4 flex flex-col justify-between h-[640px] flex-shrink-0">
+          <div>
+            <div class="font-display font-extrabold text-[106px] text-[#EB5B27] tracking-tight leading-none">
+              1
+            </div>
+            <p class="font-sans text-[24px] text-slate-500 font-medium mt-3">unified system instead of disconnected files</p>
+          </div>
+          <div class="h-[1px] bg-slate-300/80 my-4"></div>
+          <div>
+            <div class="font-display font-extrabold text-[106px] text-slate-900 tracking-tight leading-none">
+              72h
+            </div>
+            <p class="font-sans text-[24px] text-slate-500 font-medium mt-3">aging alert highlighting overdue tickets in red</p>
+          </div>
+          <div class="h-[1px] bg-slate-300/80 my-4"></div>
+          <div>
+            <div class="font-display font-extrabold text-[84px] text-slate-900 tracking-tight leading-none">
+              Real-Time
+            </div>
+            <p class="font-sans text-[24px] text-slate-500 font-medium mt-3">visibility into every open ticket</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3 pt-4 border-t border-slate-200">
+        <img src="assets/logo_telat_icon.png" alt="Telat" class="w-7 h-7 object-contain">
+        <span class="text-[20px] font-sans font-bold text-slate-400">Telat Group</span>
+      </div>
+    </section>
+
+
+    <!-- ==============================================================
+         SLIDE 7: NOTE GENERATOR · HOW IT WORKS
+         ============================================================== -->
+    <section class="slide" id="slide-7" data-slide="7">
+      <div class="flex items-center gap-3.5 mb-2">
+        <span class="w-3.5 h-3.5 rounded-full bg-[#EB5B27]"></span>
+        <span class="font-sans font-bold text-[24px] tracking-wider text-[#EB5B27] uppercase">Note Generator · How It Works</span>
+      </div>
+
+      <div>
+        <h2 class="font-display font-extrabold text-slate-900 text-[64px] tracking-tight leading-tight mb-8">
+          Create, assign, resolve.
+        </h2>
+      </div>
+
+      <div class="flex items-center justify-between my-auto w-full gap-16">
+        <div class="w-[1080px] h-[560px] rounded-2xl border-2 border-slate-300/90 shadow-2xl overflow-hidden bg-slate-900 flex flex-col flex-shrink-0">
+          <div class="h-10 bg-slate-800/95 px-4 flex items-center gap-2.5 border-b border-slate-700/80 flex-shrink-0">
+            <span class="w-3.5 h-3.5 rounded-full bg-red-500/90"></span>
+            <span class="w-3.5 h-3.5 rounded-full bg-amber-500/90"></span>
+            <span class="w-3.5 h-3.5 rounded-full bg-emerald-500/90"></span>
+          </div>
+          <div class="flex-1 w-full overflow-hidden">
+            <img src="assets/img_8.jpg" alt="Note Generator Dashboard" class="w-full h-full object-cover object-top block">
+          </div>
+        </div>
+
+        <div class="w-[540px] space-y-10 pl-4 flex-shrink-0">
+          <div class="flex items-start gap-6">
+            <div class="w-14 h-14 rounded-full border-[2.5px] border-[#EB5B27] bg-transparent text-[#EB5B27] flex items-center justify-center font-display font-extrabold text-[28px] flex-shrink-0 mt-0.5">
+              1
+            </div>
+            <div>
+              <h4 class="font-sans font-bold text-[#14295C] text-[32px] leading-tight mb-2">Create the ticket</h4>
+              <p class="font-sans font-normal text-slate-700 text-[24px] leading-relaxed">
+                Pre-built forms for every ticket type available immediately on the dashboard.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-6">
+            <div class="w-14 h-14 rounded-full border-[2.5px] border-[#EB5B27] bg-transparent text-[#EB5B27] flex items-center justify-center font-display font-extrabold text-[28px] flex-shrink-0 mt-0.5">
+              2
+            </div>
+            <div>
+              <h4 class="font-sans font-bold text-[#14295C] text-[32px] leading-tight mb-2">Assign an owner</h4>
+              <p class="font-sans font-normal text-slate-700 text-[24px] leading-relaxed">
+                Supervisors route each case to the exact operations specialist handling it.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-6">
+            <div class="w-14 h-14 rounded-full border-[2.5px] border-[#EB5B27] bg-transparent text-[#EB5B27] flex items-center justify-center font-display font-extrabold text-[28px] flex-shrink-0 mt-0.5">
+              3
+            </div>
+            <div>
+              <h4 class="font-sans font-bold text-[#14295C] text-[32px] leading-tight mb-2">Close with documented reason</h4>
+              <p class="font-sans font-normal text-slate-700 text-[24px] leading-relaxed">
+                Final status requires a closing justification note, ensuring full auditability.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3 pt-4 border-t border-slate-200">
+        <img src="assets/logo_telat_icon.png" alt="Telat" class="w-7 h-7 object-contain">
+        <span class="text-[20px] font-sans font-bold text-slate-400">Telat Group</span>
+      </div>
+    </section>
+
+
+    <!-- ==============================================================
+         SLIDE 8: AUTOSUMMARY NOTES (CORE VALUE)
+         ============================================================== -->
+    <section class="slide" id="slide-8" data-slide="8">
+      <div class="flex items-center gap-3.5 mb-2">
+        <span class="w-3.5 h-3.5 rounded-full bg-[#EB5B27]"></span>
+        <span class="font-sans font-bold text-[24px] tracking-wider text-[#EB5B27] uppercase">AutoSummary Notes</span>
+      </div>
+
+      <div class="flex items-center justify-between my-auto w-full gap-16">
+        <div class="flex-1 pr-8">
+          <h2 class="font-display font-extrabold text-slate-900 text-[80px] leading-[1.04] tracking-tight mb-6">
+            Turn 90 seconds of after-call work<br>
+            into a single click.
+          </h2>
+          <p class="font-sans text-slate-600 text-[32px] leading-[1.38] mb-10 max-w-[1020px] font-normal">
+            AutoSummary processes the live conversation and drafts a structured CRM note the instant the agent hangs up.
+          </p>
+
+          <div class="space-y-6">
+            <div class="flex items-center gap-5">
+              <div class="w-9 h-9 rounded-full bg-[#2079C8] text-white flex items-center justify-center flex-shrink-0 text-[18px] font-bold shadow-sm">
+                ✓
+              </div>
+              <span class="font-sans text-slate-800 text-[28px] font-medium leading-snug">
+                Agents stay focused on the customer, not on typing
+              </span>
+            </div>
+            <div class="flex items-center gap-5">
+              <div class="w-9 h-9 rounded-full bg-[#2079C8] text-white flex items-center justify-center flex-shrink-0 text-[18px] font-bold shadow-sm">
+                ✓
+              </div>
+              <span class="font-sans text-slate-800 text-[28px] font-medium leading-snug">
+                Every note follows the same clear, standardized format
+              </span>
+            </div>
+            <div class="flex items-center gap-5">
+              <div class="w-9 h-9 rounded-full bg-[#2079C8] text-white flex items-center justify-center flex-shrink-0 text-[18px] font-bold shadow-sm">
+                ✓
+              </div>
+              <span class="font-sans text-slate-800 text-[28px] font-medium leading-snug">
+                Amounts, account numbers, and sentiment captured automatically
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="w-[2px] h-[640px] bg-slate-300/80 flex-shrink-0"></div>
+
+        <div class="w-[480px] pl-4 flex flex-col justify-between h-[640px] flex-shrink-0">
+          <div>
+            <div class="font-display font-extrabold text-[106px] text-[#EB5B27] tracking-tight leading-none">
+              −78%
+            </div>
+            <p class="font-sans text-[24px] text-slate-500 font-medium mt-3">after-call wrap-up time</p>
+          </div>
+          <div class="h-[1px] bg-slate-300/80 my-4"></div>
+          <div>
+            <div class="font-display font-extrabold text-[106px] text-slate-900 tracking-tight leading-none">
+              1.1s
+            </div>
+            <p class="font-sans text-[24px] text-slate-500 font-medium mt-3">to generate the complete note</p>
+          </div>
+          <div class="h-[1px] bg-slate-300/80 my-4"></div>
+          <div>
+            <div class="font-display font-extrabold text-[106px] text-slate-900 tracking-tight leading-none">
+              +25%
+            </div>
+            <p class="font-sans text-[24px] text-slate-500 font-medium mt-3">additional operational capacity</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3 pt-4 border-t border-slate-200">
+        <img src="assets/logo_telat_icon.png" alt="Telat" class="w-7 h-7 object-contain">
+        <span class="text-[20px] font-sans font-bold text-slate-400">Telat Group</span>
+      </div>
+    </section>
+
+
+    <!-- ==============================================================
+         SLIDE 9: AUTOSUMMARY NOTES · HOW IT WORKS
+         ============================================================== -->
+    <section class="slide" id="slide-9" data-slide="9">
+      <div class="flex items-center gap-3.5 mb-2">
+        <span class="w-3.5 h-3.5 rounded-full bg-[#EB5B27]"></span>
+        <span class="font-sans font-bold text-[24px] tracking-wider text-[#EB5B27] uppercase">AutoSummary Notes · How It Works</span>
+      </div>
+
+      <div>
+        <h2 class="font-display font-extrabold text-slate-900 text-[64px] tracking-tight leading-tight mb-8">
+          Handle the call. Review. Paste.
+        </h2>
+      </div>
+
+      <div class="flex items-center justify-between my-auto w-full gap-16">
+        <div class="w-[1080px] h-[560px] rounded-2xl border-2 border-slate-300/90 shadow-2xl overflow-hidden bg-slate-900 flex flex-col flex-shrink-0">
+          <div class="h-10 bg-slate-800/95 px-4 flex items-center gap-2.5 border-b border-slate-700/80 flex-shrink-0">
+            <span class="w-3.5 h-3.5 rounded-full bg-red-500/90"></span>
+            <span class="w-3.5 h-3.5 rounded-full bg-amber-500/90"></span>
+            <span class="w-3.5 h-3.5 rounded-full bg-emerald-500/90"></span>
+          </div>
+          <div class="flex-1 w-full overflow-hidden">
+            <img src="assets/img_10.jpg" alt="AutoSummary Notes in InContact" class="w-full h-full object-cover object-top block">
+          </div>
+        </div>
+
+        <div class="w-[540px] space-y-10 pl-4 flex-shrink-0">
+          <div class="flex items-start gap-6">
+            <div class="w-14 h-14 rounded-full border-[2.5px] border-[#EB5B27] bg-transparent text-[#EB5B27] flex items-center justify-center font-display font-extrabold text-[28px] flex-shrink-0 mt-0.5">
+              1
+            </div>
+            <div>
+              <h4 class="font-sans font-bold text-[#14295C] text-[32px] leading-tight mb-2">Handle the call as usual</h4>
+              <p class="font-sans font-normal text-slate-700 text-[24px] leading-relaxed">
+                Zero disruption to agent workflow or InContact telephony.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-6">
+            <div class="w-14 h-14 rounded-full border-[2.5px] border-[#EB5B27] bg-transparent text-[#EB5B27] flex items-center justify-center font-display font-extrabold text-[28px] flex-shrink-0 mt-0.5">
+              2
+            </div>
+            <div>
+              <h4 class="font-sans font-bold text-[#14295C] text-[32px] leading-tight mb-2">Note appears on hang-up</h4>
+              <p class="font-sans font-normal text-slate-700 text-[24px] leading-relaxed">
+                Call reason, details, resolution, and sentiment ready on screen.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-6">
+            <div class="w-14 h-14 rounded-full border-[2.5px] border-[#EB5B27] bg-transparent text-[#EB5B27] flex items-center justify-center font-display font-extrabold text-[28px] flex-shrink-0 mt-0.5">
+              3
+            </div>
+            <div>
+              <h4 class="font-sans font-bold text-[#14295C] text-[32px] leading-tight mb-2">Paste into the CRM</h4>
+              <p class="font-sans font-normal text-slate-700 text-[24px] leading-relaxed">
+                One click logs the note into the record. Sensitive data is automatically masked.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3 pt-4 border-t border-slate-200">
+        <img src="assets/logo_telat_icon.png" alt="Telat" class="w-7 h-7 object-contain">
+        <span class="text-[20px] font-sans font-bold text-slate-400">Telat Group</span>
+      </div>
+    </section>
+
+
+    <!-- ==============================================================
+         SLIDE 10: EXECUTIVE CLOSING (DARK NAVY WITH TOP-RIGHT RINGS)
+         ============================================================== -->
+    <section class="slide slide-dark" id="slide-10" data-slide="10">
+      <svg class="absolute top-0 right-0 w-[1920px] h-[1080px] pointer-events-none" viewBox="0 0 1920 1080" fill="none">
+        <circle cx="1730" cy="190" r="415" stroke="#EB5B27" stroke-width="70" fill="none" opacity="0.95" />
+        <circle cx="1730" cy="190" r="250" fill="#2079C8" opacity="0.95" />
+      </svg>
+
+      <div class="relative z-10">
+        <img src="assets/logo_telat_icon.png" alt="Telat Group" class="w-18 h-18 object-contain">
+      </div>
+
+      <div class="relative z-10 max-w-[1280px] my-auto space-y-8">
+        <h2 class="font-display font-extrabold text-white text-[118px] leading-[1.02] tracking-tight">
+          Let's deploy these solutions<br>
+          in your operation.
+        </h2>
+        <p class="font-sans text-white/85 text-[36px] max-w-[1100px] font-normal leading-[1.38]">
+          Higher quality, faster responses, and less manual work from day one.
+        </p>
+      </div>
+
+      <div class="relative z-10 flex items-center justify-between pt-8 border-t-2 border-white/20">
+        <div class="flex items-center gap-5 flex-wrap">
+          <span class="px-9 py-4 rounded-full border-2 border-white/25 text-white/95 text-[28px] font-sans font-semibold bg-white/10 shadow-sm">
+            Pilot-ready launch
+          </span>
+          <span class="px-9 py-4 rounded-full border-2 border-white/25 text-white/95 text-[28px] font-sans font-semibold bg-white/10 shadow-sm">
+            Calibrated for your campaigns
+          </span>
+          <span class="px-9 py-4 rounded-full border-2 border-white/25 text-white/95 text-[28px] font-sans font-semibold bg-white/10 shadow-sm">
+            Live in weeks
+          </span>
+        </div>
+        <div class="text-right text-[24px] text-white/60 font-sans">
+          <span class="font-bold text-white/90">Telat Group</span> · Operations &amp; Technology
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Floating browser navigation controls -->
+  <div id="nav-controls" class="no-print">
+    <button class="nav-btn" id="prev-btn" title="Previous slide (←)">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+    </button>
+    <span id="slide-indicator">1 / 10</span>
+    <button class="nav-btn" id="next-btn" title="Next slide (→)">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+
+  <script>
+    (function () {
+      let currentSlide = 1;
+      const totalSlides = 10;
+      const slides = document.querySelectorAll('.slide');
+      const indicator = document.getElementById('slide-indicator');
+      const scaler = document.querySelector('.viewport-scaler');
+
+      function fitToWindow() {
+        if (!scaler) return;
+        const availableW = window.innerWidth;
+        const availableH = window.innerHeight;
+        const scale = Math.min(availableW / 1920, availableH / 1080);
+        scaler.style.transform = `scale(${scale})`;
+      }
+
+      window.addEventListener('resize', fitToWindow);
+      fitToWindow();
+
+      function showSlide(n) {
+        if (n < 1) n = 1;
+        if (n > totalSlides) n = totalSlides;
+        currentSlide = n;
+
+        slides.forEach((s, idx) => {
+          if (idx + 1 === currentSlide) {
+            s.classList.add('active');
+          } else {
+            s.classList.remove('active');
+          }
+        });
+
+        if (indicator) {
+          indicator.textContent = `${currentSlide} / ${totalSlides}`;
+        }
+      }
+
+      document.getElementById('prev-btn')?.addEventListener('click', () => showSlide(currentSlide - 1));
+      document.getElementById('next-btn')?.addEventListener('click', () => showSlide(currentSlide + 1));
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft' || e.key === 'PageUp') showSlide(currentSlide - 1);
+        if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') showSlide(currentSlide + 1);
+      });
+    })();
+  </script>
+
 </body>
-</html>
 
+</html>
