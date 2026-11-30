@@ -42,6 +42,12 @@ foreach ($d in $decks) {
         continue
     }
 
+    $htmlContent = Get-Content -Path $htmlFile -Raw -Encoding UTF8
+    if ($htmlContent -match '<object[^>]+application/pdf|<iframe[^>]+src="[^"]*\.pdf') {
+        Write-Host "SKIP: $htmlFile is a PDF viewer wrapper; skipping to protect native PDF." -ForegroundColor Yellow
+        continue
+    }
+
     $htmlUri = "file:///" + ($htmlFile -replace '\\', '/')
 
     $chromeArgs = @(
