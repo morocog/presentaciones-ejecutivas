@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plan de Acción Operativo · Telat Group</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    @page {
+      size: letter portrait;
+      margin: 0;
+    }
+
+    html, body {
+      width: 8.5in;
+      background-color: #F6F4F0;
+      color: #0F172A;
+      font-family: 'DM Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    .page {
+      width: 8.5in;
+      height: 11in;
+      background-color: #F6F4F0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    /* Decorative background watermark rings */
+    .bg-rings {
+      position: absolute;
+      bottom: -90px;
+      right: -90px;
+      width: 340px;
+      height: 340px;
+      pointer-events: none;
+      opacity: 0.06;
+      z-index: 0;
+    }
+
+    /* Header Navy Dark */
+    .header {
+      background-color: #14295C;
+      color: #FFFFFF;
+      padding: 26px 40px 24px 40px;
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .header-rings {
+      position: absolute;
+      top: -40px;
+      right: -35px;
+      width: 260px;
+      height: 220px;
+      pointer-events: none;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-lockup img {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+    }
+
+    .brand-name {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .doc-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      background: rgba(235, 91, 39, 0.95);
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .header-title {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 800;
+      font-size: 27px;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      position: relative;
+      z-index: 2;
+    }
+
+    .header-subtitle {
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.82);
+      margin-top: 4px;
+      font-weight: 400;
+      position: relative;
+      z-index: 2;
+    }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      position: relative;
+      z-index: 2;
+    }
+
+    .meta-pill {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .meta-pill strong {
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    /* Main Content */
+    .content {
+      padding: 20px 40px 14px 40px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .section-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 8px;
+    }
+
+    .dot-orange {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background-color: #EB5B27;
+      flex-shrink: 0;
+    }
+
+    .dot-blue {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background-color: #2079C8;
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #14295C;
+    }
+
+    /* Grid 2 cols */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .card {
+      background: #FFFFFF;
+      border: 1px solid rgba(20, 41, 92, 0.09);
+      border-radius: 12px;
+      padding: 13px 15px;
+      box-shadow: 0 2px 8px rgba(20, 41, 92, 0.03);
+    }
+
+    .card-accent-orange {
+      border-left: 4px solid #EB5B27;
+    }
+
+    .card-accent-blue {
+      border-left: 4px solid #2079C8;
+    }
+
+    .card-label {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      color: #14295C;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-text {
+      font-size: 11.5px;
+      line-height: 1.46;
+      color: #334155;
+    }
+
+    .folio-tag {
+      display: inline-block;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 10.5px;
+      color: #EB5B27;
+      background: rgba(235, 91, 39, 0.1);
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    /* Action blocks */
+    .action-panel {
+      background: #FFFFFF;
+      border: 1px solid rgba(20, 41, 92, 0.09);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: 0 2px 8px rgba(20, 41, 92, 0.03);
+    }
+
+    .action-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid #E2E8F0;
+    }
+
+    .action-header h3 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 700;
+      font-size: 14.5px;
+      color: #14295C;
+    }
+
+    .action-pill {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .pill-orange {
+      background: rgba(235, 91, 39, 0.12);
+      color: #EB5B27;
+    }
+
+    .pill-blue {
+      background: rgba(32, 121, 200, 0.12);
+      color: #2079C8;
+    }
+
+    .bullet-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .bullet-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 11.5px;
+      line-height: 1.44;
+      color: #334155;
+    }
+
+    .check-circle {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background-color: #2079C8;
+      color: #FFFFFF;
+      font-size: 10.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .check-circle.orange {
+      background-color: #EB5B27;
+    }
+
+    .sub-cuts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-top: 8px;
+    }
+
+    .cut-box {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    .cut-time {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 700;
+      font-size: 11px;
+      color: #EB5B27;
+      margin-bottom: 2px;
+    }
+
+    .cut-desc {
+      font-size: 10.8px;
+      line-height: 1.38;
+      color: #475569;
+    }
+
+    /* QA 3-column grid */
+    .qa-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .qa-card {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-top: 3px solid #2079C8;
+      border-radius: 9px;
+      padding: 10px 11px;
+    }
+
+    .qa-num {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 800;
+      font-size: 11.5px;
+      color: #2079C8;
+      margin-bottom: 4px;
+    }
+
+    .qa-title {
+      font-weight: 700;
+      font-size: 11.5px;
+      color: #0F172A;
+      margin-bottom: 4px;
+    }
+
+    .qa-body {
+      font-size: 10.8px;
+      line-height: 1.4;
+      color: #475569;
+    }
+
+    /* KPI / Follow-up bar */
+    .kpi-bar {
+      background: #14295C;
+      color: #FFFFFF;
+      border-radius: 12px;
+      padding: 13px 18px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr 0.9fr 0.9fr;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .kpi-lead-title {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 700;
+      font-size: 12.5px;
+      color: #FFFFFF;
+      margin-bottom: 3px;
+    }
+
+    .kpi-lead-desc {
+      font-size: 10.8px;
+      line-height: 1.38;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .kpi-metric {
+      border-left: 1px solid rgba(255, 255, 255, 0.18);
+      padding-left: 12px;
+    }
+
+    .kpi-val {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 800;
+      font-size: 19px;
+      color: #EB5B27;
+      line-height: 1.05;
+    }
+
+    .kpi-val.blue {
+      color: #60A5FA;
+    }
+
+    .kpi-lbl {
+      font-size: 10.2px;
+      color: rgba(255, 255, 255, 0.84);
+      margin-top: 3px;
+      line-height: 1.3;
+    }
+
+    /* Footer */
+    .footer {
+      padding: 10px 40px 16px 40px;
+      border-top: 1px solid rgba(20, 41, 92, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      z-index: 2;
+      flex-shrink: 0;
+    }
+
+    .footer-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-left img {
+      width: 18px;
+      height: 18px;
+      object-fit: contain;
+    }
+
+    .footer-left span {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #64748B;
+    }
+
+    .footer-right {
+      font-size: 10px;
+      color: #94A3B8;
+      font-weight: 500;
+    }
+
+    /* Page 2: Tracking Form Styles */
+    .header-compact {
+      background-color: #14295C;
+      color: #FFFFFF;
+      padding: 18px 40px;
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .header-compact .header-title {
+      font-size: 21px;
+    }
+
+    .header-compact .header-subtitle {
+      font-size: 12px;
+      margin-top: 2px;
+    }
+
+    .track-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #FFFFFF;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(20, 41, 92, 0.12);
+    }
+
+    .track-table th {
+      background-color: #14295C;
+      color: #FFFFFF;
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 700;
+      font-size: 10.5px;
+      text-align: left;
+      padding: 8px 9px;
+      letter-spacing: 0.02em;
+    }
+
+    .track-table th.center,
+    .track-table td.center {
+      text-align: center;
+    }
+
+    .track-table td {
+      font-size: 10.8px;
+      color: #334155;
+      padding: 8px 9px;
+      border-bottom: 1px solid #E2E8F0;
+      vertical-align: middle;
+    }
+
+    .track-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .track-table tr:nth-child(even) td {
+      background-color: #F8FAFC;
+    }
+
+    .track-table tr.week-divider td {
+      background-color: rgba(235, 91, 39, 0.08);
+      color: #14295C;
+      font-weight: 700;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 5px 9px;
+    }
+
+    .chk {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border: 1.6px solid #14295C;
+      border-radius: 3px;
+      vertical-align: middle;
+      background: #FFFFFF;
+    }
+
+    .chk-sm {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border: 1.5px solid #2079C8;
+      border-radius: 3px;
+      vertical-align: middle;
+      background: #FFFFFF;
+      margin-right: 4px;
+    }
+
+    .write-line {
+      display: inline-block;
+      border-bottom: 1px solid #94A3B8;
+      min-width: 58px;
+      height: 13px;
+    }
+
+    .sign-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr 1fr;
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .sign-box {
+      background: #FFFFFF;
+      border: 1px solid rgba(20, 41, 92, 0.1);
+      border-radius: 10px;
+      padding: 11px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sign-line {
+      border-top: 1px solid #64748B;
+      margin-top: 26px;
+      padding-top: 4px;
+      font-size: 10.5px;
+      color: #475569;
+      text-align: center;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- Subtle decorative rings in bottom-right -->
+    <svg class="bg-rings" viewBox="0 0 340 340" fill="none">
+      <circle cx="230" cy="230" r="145" stroke="#EB5B27" stroke-width="28" />
+      <circle cx="230" cy="230" r="85" fill="#2079C8" />
+    </svg>
+
+    <!-- HEADER -->
+    <header class="header">
+      <svg class="header-rings" viewBox="0 0 260 220" fill="none">
+        <circle cx="205" cy="55" r="105" stroke="#EB5B27" stroke-width="22" opacity="0.95" />
+        <circle cx="205" cy="55" r="62" fill="#2079C8" opacity="0.95" />
+      </svg>
+
+      <div class="header-top">
+        <div class="brand-lockup">
+          <img src="assets/logo_telat_icon.png" alt="Telat Group">
+          <span class="brand-name">Telat Group · Operaciones &amp; Calidad</span>
+        </div>
+        <span class="doc-badge">Plan de Acción Operativo</span>
+      </div>
+
+      <h1 class="header-title">Seguimiento de Casos y Calidad en Llamada</h1>
+      <p class="header-subtitle">Protocolo inmediato de control de cartera (cero fugas) y blindaje de criterios QA en atención telefónica.</p>
+
+      <div class="meta-bar">
+        <span class="meta-pill"><strong>Agente:</strong> Roxana Melina Licona Corona</span>
+        <span class="meta-pill"><strong>Campaña:</strong> TIP México</span>
+        <span class="meta-pill"><strong>Supervisión:</strong> Miriam Totomoch</span>
+        <span class="meta-pill"><strong>Vigencia:</strong> 2 semanas (revisión semanal)</span>
+        <span class="meta-pill"><strong>Emisión:</strong> 30 nov 2026</span>
+      </div>
+    </header>
+
+    <!-- CONTENT -->
+    <main class="content">
+
+      <!-- 1. DIAGNÓSTICO -->
+      <section>
+        <div class="section-eyebrow">
+          <span class="dot-orange"></span>
+          <h2 class="section-title">1. Diagnóstico Breve</h2>
+        </div>
+        <div class="grid-2">
+          <div class="card card-accent-orange">
+            <div class="card-label">
+              <span>Gestión de Cartera (Tickets)</span>
+            </div>
+            <p class="card-text">
+              Aunque la asignación diaria se entrega ordenada del más antiguo al más reciente, se detectaron casos rezagados sin cierre ni actualización visible al corte del día: folios <span class="folio-tag">00066185</span> (19 nov) y <span class="folio-tag">00066818</span> (25 nov).
+            </p>
+          </div>
+          <div class="card card-accent-blue">
+            <div class="card-label">
+              <span>Calidad en Llamada (Auditoría QA)</span>
+            </div>
+            <p class="card-text">
+              Desviaciones puntuales en protocolo de seguridad (<strong>#14</strong>, -8 pts en 2 llamadas), omisión de agradecimiento tras espera prolongada (<strong>#7</strong>, -3 pts) y solicitud repetida de correo ya confirmado (<strong>#9</strong>, -3 pts).
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. ACCIONES CORRECTIVAS -->
+      <section style="display: flex; flex-direction: column; gap: 11px;">
+        <div class="section-eyebrow" style="margin-bottom: 0;">
+          <span class="dot-blue"></span>
+          <h2 class="section-title">2. Acciones Correctivas y Reglas de Operación</h2>
+        </div>
+
+        <!-- A. Tickets -->
+        <div class="action-panel">
+          <div class="action-header">
+            <h3>A. Control Cero Fugas en Tickets (Gestión FIFO + Doble Corte)</h3>
+            <span class="action-pill pill-orange">Prioridad Inmediata</span>
+          </div>
+          <div class="bullet-list">
+            <div class="bullet-item">
+              <div class="check-circle orange">1</div>
+              <div><strong>Atención inmediata de rezagos:</strong> Prioridad 1 al inicio del turno para dar cierre o actualización documentada a los casos <span class="folio-tag">00066185</span> y <span class="folio-tag">00066818</span>.</div>
+            </div>
+            <div class="bullet-item">
+              <div class="check-circle orange">2</div>
+              <div><strong>Regla FIFO estricta (Primero lo más antiguo):</strong> No se inicia ningún caso del día sin haber documentado o cerrado los folios de fechas anteriores.</div>
+            </div>
+          </div>
+          <div class="sub-cuts">
+            <div class="cut-box">
+              <div class="cut-time">Inicio de Turno (15 min)</div>
+              <div class="cut-desc">Confirmación por escrito a Supervisión de recepción de lista y orden de ataque (más antiguo primero).</div>
+            </div>
+            <div class="cut-box">
+              <div class="cut-time">Corte Mediodía (14:00 hrs)</div>
+              <div class="cut-desc">Validación rápida de estatus en casos &gt;48 hrs para destrabar bloqueos antes del cierre.</div>
+            </div>
+            <div class="cut-box">
+              <div class="cut-time">Corte de Salida</div>
+              <div class="cut-desc">Reporte obligatorio de cerrados vs. en seguimiento (con motivo de bloqueo). Cero folios sin estatus.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- B. QA -->
+        <div class="action-panel">
+          <div class="action-header">
+            <h3>B. Blindaje de Calidad en Llamada (Checklist Fijo en Pantalla)</h3>
+            <span class="action-pill pill-blue">Cero Penalizaciones QA</span>
+          </div>
+          <div class="qa-grid">
+            <div class="qa-card">
+              <div class="qa-num">#14 · SEGURIDAD</div>
+              <div class="qa-title">Validación Vehicular Obligatoria</div>
+              <p class="qa-body">Antes de consultar el caso, solicitar nombre <strong>y validar placas, marca o modelo</strong> de la unidad. Sin validación no se avanza.</p>
+            </div>
+            <div class="qa-card">
+              <div class="qa-num">#9 · EFICIENCIA</div>
+              <div class="qa-title">Captura Única de Datos</div>
+              <p class="qa-body">Registrar correo y teléfono en la primera mención (o verificar en sistema) para evitar pedir datos ya confirmados.</p>
+            </div>
+            <div class="qa-card">
+              <div class="qa-num">#7 · DISPONIBILIDAD</div>
+              <div class="qa-title">Retorno de Hold (&gt;2 min)</div>
+              <p class="qa-body">Al retomar cualquier espera, abrir agradeciendo explícitamente: <em>"Gracias por su espera, Sr./Sra. [Apellido]..."</em></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. SEGUIMIENTO Y METAS -->
+      <section>
+        <div class="section-eyebrow">
+          <span class="dot-orange"></span>
+          <h2 class="section-title">3. Seguimiento y Criterios de Éxito</h2>
+        </div>
+        <div class="kpi-bar">
+          <div>
+            <div class="kpi-lead-title">Validación de Supervisión</div>
+            <div class="kpi-lead-desc">Miriam Totomoch revisará diariamente el corte de salida y ejecutará <strong>2 monitoreos aleatorios/semana</strong> en los rubros #14, #7 y #9.</div>
+          </div>
+          <div class="kpi-metric">
+            <div class="kpi-val">0 casos</div>
+            <div class="kpi-lbl">con antigüedad &gt;48 hrs sin gestión documentada</div>
+          </div>
+          <div class="kpi-metric">
+            <div class="kpi-val blue">100%</div>
+            <div class="kpi-lbl">cumplimiento en verificación vehicular (#14)</div>
+          </div>
+          <div class="kpi-metric">
+            <div class="kpi-val">0 pts</div>
+            <div class="kpi-lbl">de penalización en espera (#7) y retrabajo (#9)</div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-left">
+        <img src="assets/logo_telat_icon.png" alt="Telat">
+        <span>Telat Group</span>
+      </div>
+      <div class="footer-right">Seguimiento Operativo · Meta a 14 días · Documento de Control Interno</div>
+    </footer>
+
+  </div>
+
+  <!-- ==============================================================
+       PÁGINA 2 (REVERSO): CUADRANTE DE VERIFICACIÓN Y SEGUIMIENTO
+       ============================================================== -->
+  <div class="page">
+    <svg class="bg-rings" viewBox="0 0 340 340" fill="none">
+      <circle cx="230" cy="230" r="145" stroke="#EB5B27" stroke-width="28" />
+      <circle cx="230" cy="230" r="85" fill="#2079C8" />
+    </svg>
+
+    <header class="header-compact">
+      <svg class="header-rings" viewBox="0 0 260 220" fill="none">
+        <circle cx="205" cy="55" r="105" stroke="#EB5B27" stroke-width="22" opacity="0.95" />
+        <circle cx="205" cy="55" r="62" fill="#2079C8" opacity="0.95" />
+      </svg>
+      <div class="header-top" style="margin-bottom: 6px;">
+        <div class="brand-lockup">
+          <img src="assets/logo_telat_icon.png" alt="Telat Group" style="width: 28px; height: 28px;">
+          <span class="brand-name">Telat Group · Hoja de Verificación (Reverso)</span>
+        </div>
+        <span class="doc-badge">Agente: Roxana Melina Licona Corona</span>
+      </div>
+      <h1 class="header-title">Bitácora de Seguimiento Diario y Monitoreos QA</h1>
+      <p class="header-subtitle">Marcar con paloma (✓) cada punto verificado durante las 2 semanas de seguimiento.</p>
+    </header>
+
+    <main class="content" style="padding: 16px 40px 12px 40px; gap: 13px;">
+
+      <!-- TABLA 1: BITÁCORA DIARIA DE TICKETS -->
+      <section>
+        <div class="section-eyebrow" style="margin-bottom: 6px;">
+          <span class="dot-orange"></span>
+          <h2 class="section-title">1. Control Diario de Cartera (10 Días Hábiles · Regla FIFO)</h2>
+        </div>
+        <table class="track-table">
+          <thead>
+            <tr>
+              <th style="width: 11%;">Día / Fecha</th>
+              <th class="center" style="width: 15%;">Inicio (15m)<br><span style="font-weight:400; font-size:9px; opacity:0.85;">Confirma lista FIFO</span></th>
+              <th class="center" style="width: 17%;">Rezagos / FIFO<br><span style="font-weight:400; font-size:9px; opacity:0.85;">00066185 / 00066818</span></th>
+              <th class="center" style="width: 15%;">Corte 14:00<br><span style="font-weight:400; font-size:9px; opacity:0.85;">Casos &gt;48 hrs</span></th>
+              <th class="center" style="width: 15%;">Corte Salida<br><span style="font-weight:400; font-size:9px; opacity:0.85;">Cerrados vs. Seg.</span></th>
+              <th style="width: 27%;">Observaciones / Vo.Bo. Sup.</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="week-divider"><td colspan="6">Semana 1 — Atención inmediata de rezagos y estabilización FIFO</td></tr>
+            <tr><td><strong>Día 1</strong> <span class="write-line" style="min-width:34px;"></span></td><td class="center"><span class="chk"></span></td><td class="center"><span class="chk"></span></td><td class="center"><span class="chk"></span></td><td class="center"><span class="chk"></span></td><td></td></tr>
+            <tr><td><strong>Día 2</strong> <span class="write-line" style="min-width:34px;"></span></td><td class="center"><span class="chk"></span></td><td class="center"><span class="chk"></span></td><td class="center"><span class="chk"></span></td><td class="center"><span class="chk"></span></td><td></td></tr>
+            <tr><td><strong>Día 3</strong> <span class="write-line" style="min-width:34px;"></span></td><td class="center"><span class="chk"></span></td><td class="center"><span class="chk"></span></td><td class="center"><span class="chk"></span></td><td class="center"><span class="chk"></span></td><td></td></tr>
+            <tr><td><strong>Día 4</strong> <span class="write-line" style="min-width:34px;"></span></td><td class="center"><span class="chk"></span></td><td class="center"><span class="chk"></span></td><td class="center"><span class="chk"></span></td><td class="center"><span class="chk"></span></td><td></td></tr>
+            <tr><td><strong>Día 5</strong> <span class="write-line" style="min-width:34px;"></span></td><td class="center"><span class="chk"></span></td><td class="center"><span class="chk"></span></td><td class="center"><span class="chk"></span></td><td class="center"><span class="chk"></span></td><td></td></tr>
+            <tr class="week-divider"><td colspan="6">Semana 2 — Consolidación y cero casos &gt;48 hrs sin gestión</td></tr>
+            <tr><td><strong>Día 6</strong> <span class="write-line" style="min-width:34px;"></span></td><td class="center"><span class="chk"></span></td><td class="center"><span class="chk"></span></td><td class="center"><span class="chk"></span></td><td class="center"><span class="chk"></span></td><td></td></tr>
+            <tr><td><strong>Día 7</strong> <span class="write-line" style="min-width:34px;"></span></td><td class="center"><span class="chk"></span></td><td class="center"><span class="chk"></span></td><td class="center"><span class="chk"></span></td><td class="center"><span class="chk"></span></td><td></td></tr>
+            <tr><td><strong>Día 8</strong> <span class="write-line" style="min-width:34px;"></span></td><td class="center"><span class="chk"></span></td><td class="center"><span class="chk"></span></td><td class="center"><span class="chk"></span></td><td class="center"><span class="chk"></span></td><td></td></tr>
+            <tr><td><strong>Día 9</strong> <span class="write-line" style="min-width:34px;"></span></td><td class="center"><span class="chk"></span></td><td class="center"><span class="chk"></span></td><td class="center"><span class="chk"></span></td><td class="center"><span class="chk"></span></td><td></td></tr>
+            <tr><td><strong>Día 10</strong> <span class="write-line" style="min-width:32px;"></span></td><td class="center"><span class="chk"></span></td><td class="center"><span class="chk"></span></td><td class="center"><span class="chk"></span></td><td class="center"><span class="chk"></span></td><td></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- TABLA 2: MONITOREOS QA -->
+      <section>
+        <div class="section-eyebrow" style="margin-bottom: 6px;">
+          <span class="dot-blue"></span>
+          <h2 class="section-title">2. Cuadrante de Monitoreos QA (2 Aleatorios por Semana)</h2>
+        </div>
+        <table class="track-table">
+          <thead>
+            <tr>
+              <th style="width: 14%;">Monitoreo</th>
+              <th style="width: 18%;">Fecha / Folio</th>
+              <th class="center" style="width: 19%;">#14 Seguridad<br><span style="font-weight:400; font-size:9px; opacity:0.85;">Placas/Marca/Modelo</span></th>
+              <th class="center" style="width: 18%;">#9 Captura Única<br><span style="font-weight:400; font-size:9px; opacity:0.85;">No repite correo/tel</span></th>
+              <th class="center" style="width: 19%;">#7 Retorno Hold<br><span style="font-weight:400; font-size:9px; opacity:0.85;">Agradece espera &gt;2m</span></th>
+              <th style="width: 12%;">Resultado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Sem 1 · #1</strong></td>
+              <td><span class="write-line" style="min-width:85px;"></span></td>
+              <td class="center"><span class="chk-sm"></span>Cumple &nbsp;<span class="chk-sm"></span>Falla</td>
+              <td class="center"><span class="chk-sm"></span>Cumple &nbsp;<span class="chk-sm"></span>Falla</td>
+              <td class="center"><span class="chk-sm"></span>Cumple &nbsp;<span class="chk-sm"></span>N/A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>Sem 1 · #2</strong></td>
+              <td><span class="write-line" style="min-width:85px;"></span></td>
+              <td class="center"><span class="chk-sm"></span>Cumple &nbsp;<span class="chk-sm"></span>Falla</td>
+              <td class="center"><span class="chk-sm"></span>Cumple &nbsp;<span class="chk-sm"></span>Falla</td>
+              <td class="center"><span class="chk-sm"></span>Cumple &nbsp;<span class="chk-sm"></span>N/A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>Sem 2 · #3</strong></td>
+              <td><span class="write-line" style="min-width:85px;"></span></td>
+              <td class="center"><span class="chk-sm"></span>Cumple &nbsp;<span class="chk-sm"></span>Falla</td>
+              <td class="center"><span class="chk-sm"></span>Cumple &nbsp;<span class="chk-sm"></span>Falla</td>
+              <td class="center"><span class="chk-sm"></span>Cumple &nbsp;<span class="chk-sm"></span>N/A</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td><strong>Sem 2 · #4</strong></td>
+              <td><span class="write-line" style="min-width:85px;"></span></td>
+              <td class="center"><span class="chk-sm"></span>Cumple &nbsp;<span class="chk-sm"></span>Falla</td>
+              <td class="center"><span class="chk-sm"></span>Cumple &nbsp;<span class="chk-sm"></span>Falla</td>
+              <td class="center"><span class="chk-sm"></span>Cumple &nbsp;<span class="chk-sm"></span>N/A</td>
+              <td></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- CIERRE Y FIRMAS -->
+      <section>
+        <div class="sign-grid">
+          <div class="sign-box">
+            <div class="card-label" style="font-size: 11.5px; margin-bottom: 6px;">Evaluación Final (Día 14)</div>
+            <div style="font-size: 11px; color: #334155; display: flex; flex-direction: column; gap: 6px;">
+              <div><span class="chk-sm"></span> <strong>Meta cumplida</strong> (0 rezagos &gt;48h + 100% QA)</div>
+              <div><span class="chk-sm"></span> <strong>Requiere extensión / escalamiento</strong></div>
+            </div>
+          </div>
+          <div class="sign-box">
+            <div style="font-size: 10.5px; font-weight: 700; color: #14295C;">Enterada y Compromiso</div>
+            <div class="sign-line">Roxana Melina Licona Corona · Agente</div>
+          </div>
+          <div class="sign-box">
+            <div style="font-size: 10.5px; font-weight: 700; color: #14295C;">Validación y Seguimiento</div>
+            <div class="sign-line">Miriam Totomoch · Supervisión</div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <div class="footer-left">
+        <img src="assets/logo_telat_icon.png" alt="Telat">
+        <span>Telat Group</span>
+      </div>
+      <div class="footer-right">Página 2 de 2 · Hoja de Verificación para Impresión a Doble Cara</div>
+    </footer>
+  </div>
+</body>
+</html>
