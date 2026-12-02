@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Análisis Técnico-Operativo — RFP Médicos Sin Fronteras México | Telat Group</title>
+<style>
+  @page { size: letter; margin: 14mm 14mm 15mm 14mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+    color: #1e293b;
+    background: #ffffff;
+    margin: 0;
+    padding: 0;
+    font-size: 10.2pt;
+    line-height: 1.42;
+  }
+  .container { max-width: 920px; margin: 0 auto; padding: 20px 24px; }
+  .header {
+    background: linear-gradient(135deg, #001f4c 0%, #0a3470 100%);
+    color: #ffffff;
+    padding: 20px 24px;
+    border-radius: 10px;
+    border-bottom: 4px solid #ff6b00;
+    margin-bottom: 18px;
+  }
+  .header .kicker {
+    font-size: 8.5pt;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: #93c5fd;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .header h1 {
+    margin: 0 0 6px 0;
+    font-size: 17.5pt;
+    font-weight: 700;
+    color: #ffffff;
+  }
+  .header .sub {
+    font-size: 9.5pt;
+    color: #e2e8f0;
+    margin: 0;
+  }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .kpi-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-top: 3px solid #001f4c;
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .kpi-card.accent { border-top-color: #ff6b00; }
+  .kpi-card .label {
+    font-size: 7.8pt;
+    text-transform: uppercase;
+    color: #64748b;
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+  .kpi-card .val {
+    font-size: 12.5pt;
+    font-weight: 700;
+    color: #001f4c;
+  }
+  .kpi-card .note {
+    font-size: 8pt;
+    color: #475569;
+    margin-top: 2px;
+  }
+  h2 {
+    font-size: 12pt;
+    color: #001f4c;
+    border-left: 4px solid #ff6b00;
+    padding-left: 10px;
+    margin: 16px 0 9px 0;
+    page-break-after: avoid;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 13px;
+    font-size: 9.2pt;
+  }
+  th {
+    background: #001f4c;
+    color: #ffffff;
+    text-align: left;
+    padding: 7px 10px;
+    font-weight: 600;
+    font-size: 8.6pt;
+  }
+  td {
+    padding: 6.5px 10px;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .badge {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-size: 7.8pt;
+    font-weight: 700;
+  }
+  .b-crit { background: #fee2e2; color: #991b1b; }
+  .b-med { background: #fef3c7; color: #92400e; }
+  .b-ok { background: #dcfce7; color: #166534; }
+  .b-info { background: #e0f2fe; color: #075985; }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 13px;
+  }
+  .box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 11px 14px;
+    page-break-inside: avoid;
+  }
+  .box h3 {
+    margin: 0 0 7px 0;
+    font-size: 10.2pt;
+    color: #001f4c;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 4px;
+  }
+  ul, ol { margin: 0; padding-left: 18px; }
+  li { margin-bottom: 4px; }
+  .callout {
+    background: #fff7ed;
+    border: 1px solid #fdba74;
+    border-left: 4px solid #ff6b00;
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 12px 0;
+    font-size: 9.3pt;
+    page-break-inside: avoid;
+  }
+  .footer {
+    margin-top: 16px;
+    padding-top: 8px;
+    border-top: 1px solid #cbd5e1;
+    font-size: 8.2pt;
+    color: #64748b;
+    display: flex;
+    justify-content: space-between;
+  }
+  @media print {
+    .container { padding: 0; max-width: 100%; }
+    tr, .kpi-card, .box { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div class="kicker">Telat Group · Dirección de Operaciones &amp; Tecnología</div>
+    <h1>Análisis Técnico-Operativo — RFP Médicos Sin Fronteras (MSF México)</h1>
+    <p class="sub">Campañas de socios y donantes (Outbound / Inbound / WhatsApp) · Coordina: Alejandro Valente Ortega · Documento interno</p>
+  </div>
+
+  <div class="meta-grid">
+    <div class="kpi-card">
+      <div class="label">Estructura Base</div>
+      <div class="val">3 Fijos + 2–3 Est.</div>
+      <div class="note">+ 1 Supervisor, QA y backups</div>
+    </div>
+    <div class="kpi-card accent">
+      <div class="label">Horario Operación</div>
+      <div class="val">L–V 9–18 · Sáb 9–13</div>
+      <div class="note">Cobertura 100% descansos/vac.</div>
+    </div>
+    <div class="kpi-card">
+      <div class="label">Stack Solicitado</div>
+      <div class="val">CiviCRM + Zenvia</div>
+      <div class="note">Voz (IVR/Discador) + WhatsApp</div>
+    </div>
+    <div class="kpi-card accent">
+      <div class="label">Fechas Límite</div>
+      <div class="val">07 / 08-Dic-2026</div>
+      <div class="note">07 Rev. Interna · 08 Entrega</div>
+    </div>
+  </div>
+
+  <h2>1. Alcance de Campañas y Servicios (10 Frentes)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:28%;">Servicio</th>
+        <th style="width:18%;">Modalidad</th>
+        <th style="width:54%;">Objetivo Operativo</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Captación y conversión</strong></td><td>Outbound</td><td>Convertir prospectos y donantes únicos en socios recurrentes.</td></tr>
+      <tr><td><strong>Upgrade</strong></td><td>Outbound</td><td>Proponer incremento voluntario de aportación mensual a socios activos.</td></tr>
+      <tr><td><strong>Recuperación de pagos</strong></td><td>Outbound</td><td>Contactar aportaciones canceladas/rechazadas para actualizar medio de pago.</td></tr>
+      <tr><td><strong>Reintegros</strong></td><td>Outbound</td><td>Contactar socios con aportaciones reintegradas para retención.</td></tr>
+      <tr><td><strong>Retención y prev. de bajas</strong></td><td>Outbound + Inbound</td><td>Atender solicitudes de cancelación (teléfono y WhatsApp) y retener.</td></tr>
+      <tr><td><strong>Reactivación</strong></td><td>Outbound</td><td>Contactar exsocios para reincorporación.</td></tr>
+      <tr><td><strong>Bienvenida y confirmación</strong></td><td>Outbound</td><td>Bienvenida in situ (F2F) y digital; validar datos de contacto, pago y facturación.</td></tr>
+      <tr><td><strong>Actualización de datos</strong></td><td>Outbound</td><td>Validar base social previo a envío de correspondencia.</td></tr>
+      <tr><td><strong>Encuestas y control QA</strong></td><td>Outbound + Inbound</td><td>Encuestas de satisfacción y controles de calidad de gestiones.</td></tr>
+      <tr><td><strong>Atención inbound</strong></td><td>Inbound</td><td>Resolución a peticiones y dudas de socios por teléfono y WhatsApp.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>2. Tecnología, Integración y Brechas de Seguridad</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:22%;">Requerimiento MSF</th>
+        <th style="width:36%;">Detalle Técnico del RFP</th>
+        <th style="width:14%;">Riesgo</th>
+        <th style="width:28%;">Evaluación / Mitigación Telat</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>CiviCRM + Zenvia</strong></td>
+        <td>Experiencia operando CRM (CiviCRM) y WhatsApp (Zenvia); integración API para bienvenida F2F.</td>
+        <td><span class="badge b-med">MEDIO</span></td>
+        <td>Confirmar si MSF aporta licencias de CiviCRM/Zenvia y entregar documentación API antes del 07-dic.</td>
+      </tr>
+      <tr>
+        <td><strong>Telefonía, IVR y Discador</strong></td>
+        <td>Marcación manual, progresiva y predictiva; IVR inbound; grabación y exportación CSV/XLSX; conservar línea actual y evaluar máscara MSF.</td>
+        <td><span class="badge b-ok">CUBIERTO</span></td>
+        <td>Soportado con infraestructura Telat / N2A; validar factibilidad de Caller ID con máscara MSF.</td>
+      </tr>
+      <tr>
+        <td><strong>PCI DSS y Datos Financieros</strong></td>
+        <td>Tratamiento de datos personales y financieros; "preferiblemente contar con Certificación de PCI".</td>
+        <td><span class="badge b-crit">CRÍTICO</span></td>
+        <td>Declarar alcance con transparencia: controles ISO 27001/22301, pausa de grabación en datos sensibles y captura tokenizada/en CiviCRM sin almacenar PAN en Telat.</td>
+      </tr>
+      <tr>
+        <td><strong>Calidad y Ética</strong></td>
+        <td>Rúbrica propia, calibraciones con MSF, cero presión indebida, no prometer resultados médicos no aprobados.</td>
+        <td><span class="badge b-ok">CUBIERTO</span></td>
+        <td>Alineado con ISO 18295-1 + TELAT AI Quality Engine para monitoreo y trazabilidad.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="two-col">
+    <div class="box">
+      <h3>Matriz de Evaluación MSF (100%)</h3>
+      <ul>
+        <li>Experiencia en fundraising y campañas similares: <strong>15%</strong></li>
+        <li>Calidad operativa y gestión del equipo: <strong>15%</strong></li>
+        <li>Tecnología, reportes e integración: <strong>15%</strong></li>
+        <li>Calidad de llamadas y experiencia del socio: <strong>15%</strong></li>
+        <li>Resultados, flexibilidad y escalabilidad: <strong>15%</strong></li>
+        <li>Seguridad y protección de datos: <strong>15%</strong></li>
+        <li>Costo total y transparencia comercial: <strong>10%</strong></li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Definiciones para Revisión Interna (07-Dic)</h3>
+      <ol>
+        <li><strong>Modelo de cobro:</strong> Tarifa fija mensual por posición dedicada (3 fijos) + tarifa por hora/posición estacional + bolsa de telefonía/minutos.</li>
+        <li><strong>Licenciamiento:</strong> Confirmar que CiviCRM y Zenvia corren por cuenta de MSF.</li>
+        <li><strong>Alcance PCI DSS:</strong> Documentar controles de no-retención y pausa de grabación.</li>
+        <li><strong>Sedes CDMX:</strong> Declarar cobertura desde Insurgentes Sur 263 / Calle Monterrey 149 (Col. Roma).</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>Nota de Transparencia Obligatoria (Sección 10 del RFP):</strong> MSF exige indicar expresamente cualquier requisito que el proveedor no pueda cumplir, limitaciones de la solución y servicios que dependan de terceros (ej. telefonía N2A, licencias externas o alcance PCI DSS).
+  </div>
+
+  <div class="footer">
+    <span>Telat Group · Uso Interno (Confidencial)</span>
+    <span>Generado: 01 de diciembre de 2026 · Fuente: Requerimientos_Proveedor_Call_Center_MSF_Mexico.pdf</span>
+  </div>
+
+</div>
+</body>
+</html>

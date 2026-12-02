@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Análisis Técnico-Operativo — RFP Aplazo | Telat Group</title>
+<style>
+  @page { size: letter; margin: 14mm 14mm 15mm 14mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+    color: #1e293b;
+    background: #ffffff;
+    margin: 0;
+    padding: 0;
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+  .container { max-width: 920px; margin: 0 auto; padding: 20px 24px; }
+  .header {
+    background: linear-gradient(135deg, #001f4c 0%, #0a3470 100%);
+    color: #ffffff;
+    padding: 20px 24px;
+    border-radius: 10px;
+    border-bottom: 4px solid #ff6b00;
+    margin-bottom: 18px;
+  }
+  .header .kicker {
+    font-size: 8.5pt;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: #93c5fd;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .header h1 {
+    margin: 0 0 6px 0;
+    font-size: 18pt;
+    font-weight: 700;
+    color: #ffffff;
+  }
+  .header .sub {
+    font-size: 9.5pt;
+    color: #e2e8f0;
+    margin: 0;
+  }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .kpi-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-top: 3px solid #001f4c;
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .kpi-card.accent { border-top-color: #ff6b00; }
+  .kpi-card .label {
+    font-size: 8pt;
+    text-transform: uppercase;
+    color: #64748b;
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+  .kpi-card .val {
+    font-size: 13pt;
+    font-weight: 700;
+    color: #001f4c;
+  }
+  .kpi-card .note {
+    font-size: 8pt;
+    color: #475569;
+    margin-top: 2px;
+  }
+  h2 {
+    font-size: 12.5pt;
+    color: #001f4c;
+    border-left: 4px solid #ff6b00;
+    padding-left: 10px;
+    margin: 18px 0 10px 0;
+    page-break-after: avoid;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 14px;
+    font-size: 9.5pt;
+  }
+  th {
+    background: #001f4c;
+    color: #ffffff;
+    text-align: left;
+    padding: 7px 10px;
+    font-weight: 600;
+    font-size: 8.8pt;
+  }
+  td {
+    padding: 7px 10px;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .badge {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-size: 8pt;
+    font-weight: 700;
+  }
+  .b-crit { background: #fee2e2; color: #991b1b; }
+  .b-med { background: #fef3c7; color: #92400e; }
+  .b-ok { background: #dcfce7; color: #166534; }
+  .b-info { background: #e0f2fe; color: #075985; }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 12px 14px;
+    page-break-inside: avoid;
+  }
+  .box h3 {
+    margin: 0 0 8px 0;
+    font-size: 10.5pt;
+    color: #001f4c;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 4px;
+  }
+  ul { margin: 0; padding-left: 18px; }
+  li { margin-bottom: 4px; }
+  .callout {
+    background: #fff7ed;
+    border: 1px solid #fdba74;
+    border-left: 4px solid #ff6b00;
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 12px 0;
+    font-size: 9.5pt;
+    page-break-inside: avoid;
+  }
+  .footer {
+    margin-top: 18px;
+    padding-top: 8px;
+    border-top: 1px solid #cbd5e1;
+    font-size: 8.2pt;
+    color: #64748b;
+    display: flex;
+    justify-content: space-between;
+  }
+  @media print {
+    .container { padding: 0; max-width: 100%; }
+    tr, .kpi-card, .box { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div class="kicker">Telat Group · Dirección de Operaciones &amp; Tecnología</div>
+    <h1>Análisis Técnico-Operativo — RFP Aplazo (BPO Customer Support)</h1>
+    <p class="sub">Evaluación de alcance, dimensionamiento, stack tecnológico, riesgos y matriz de 28 preguntas de aclaración · Documento interno de trabajo</p>
+  </div>
+
+  <div class="meta-grid">
+    <div class="kpi-card">
+      <div class="label">Volumen Mensual</div>
+      <div class="val">~40,000 conv.</div>
+      <div class="note">480k/año (2027) · 10k/semana</div>
+    </div>
+    <div class="kpi-card accent">
+      <div class="label">Ventana Operativa</div>
+      <div class="val">365 días</div>
+      <div class="note">08:00 a 22:00 hrs · Español</div>
+    </div>
+    <div class="kpi-card">
+      <div class="label">Mix de Canales</div>
+      <div class="val">100% Digital</div>
+      <div class="note">85% WA · 10% Forms · 5% In-App</div>
+    </div>
+    <div class="kpi-card accent">
+      <div class="label">Entrega Propuesta</div>
+      <div class="val">15-Dic-2026</div>
+      <div class="note">PDF máx. 10 págs · Piloto 28-Ene-27</div>
+    </div>
+  </div>
+
+  <h2>1. Cronograma Crítico y Responsabilidades</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:18%;">Fecha</th>
+        <th style="width:28%;">Hito del RFP</th>
+        <th style="width:54%;">Acción / Estatus Telat</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>03-Dic-2026</strong></td>
+        <td>NDA firmado + Liberación RFP</td>
+        <td>RFP ya liberado; la tabla % de pág. 3 es el único dato entregado hasta hoy. Se solicitan curvas 30 min, AHT y scorecards en A2/C1/C2.</td>
+      </tr>
+      <tr>
+        <td><strong>04-Dic-2026</strong></td>
+        <td>Intent to Bid + Preguntas escritas</td>
+        <td><span class="badge b-med">POR ENVIAR</span> 28 preguntas preparadas por Alejandro Valente (<code>Telat_Group_Questions_Aplazo.pdf</code>), aún pendientes de envío.</td>
+      </tr>
+      <tr>
+        <td><strong>07-Dic-2026</strong></td>
+        <td>Formal Brief Session</td>
+        <td>Sesión de alineación con Aplazo (Mariano Piña, Maria Autrique, Rossana Escalante).</td>
+      </tr>
+      <tr>
+        <td><strong>15-Dic-2026</strong></td>
+        <td>Entrega de Propuesta Final</td>
+        <td>Formato PDF máx. 10 páginas (narrativa central) + apéndices de evidencia ISO / pentest / CVs.</td>
+      </tr>
+      <tr>
+        <td><strong>07-Ene-2027</strong></td>
+        <td>Demos, Site Visit y Referencias</td>
+        <td>Recorrido ejecutivo en sedes CDMX (Insurgentes Sur 263 / Calle Monterrey 149, Col. Roma).</td>
+      </tr>
+      <tr>
+        <td><strong>28-Ene-2027</strong></td>
+        <td>Pilot Kickoff</td>
+        <td>Propuesta Telat: arranque con 35% del volumen (~14,000 conv/mes · ~17 agentes dedicados).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>2. Alcance Operativo, Volumetría y Pain Points</h2>
+  <div class="two-col">
+    <div class="box">
+      <h3>Distribución de Procesos Tier 1</h3>
+      <ul>
+        <li><strong>Reembolsos y cancelaciones (34%):</strong> Mayor volumen; dependencia bancaria externa.</li>
+        <li><strong>Pagos e instalaciones (25%):</strong> Dudas y ligas OXXO/SPEI de préstamos activos.</li>
+        <li><strong>Educación de usuario (13%):</strong> Producto, elegibilidad y uso de app.</li>
+        <li><strong>Checkout (9%) &amp; Signup (8%):</strong> Fricción en compra y alta.</li>
+        <li><strong>Cuenta (7%) &amp; Crédito (4%):</strong> Accesos, datos, estatus de línea.</li>
+        <li><em>Fuera de alcance:</em> Decisiones de crédito, cobranza formal, fraude profundo y Tier 2.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Pain Points Actuales vs. Ventaja Telat</h3>
+      <ul>
+        <li><strong>Productive hours fulfillment:</strong> Control intradía con El Panóptico y Smart Time Blocks.</li>
+        <li><strong>Process adherence &amp; FCR:</strong> Guías operativas y tableros en vivo.</li>
+        <li><strong>Incomplete escalations:</strong> Checklist obligatorio pre-escalación en Kustomer.</li>
+        <li><strong>Low QA coverage:</strong> <strong>TELAT AI Quality Engine</strong> con auditoría al 100% de transcripciones digitales.</li>
+        <li><strong>Cobertura CDMX obligatoria:</strong> Dos sedes certificadas ISO 27001 / ISO 22301 en CDMX.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>3. Evaluación Técnica, Seguridad y Modelo Comercial</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:22%;">Dimensión</th>
+        <th style="width:36%;">Requerimiento Aplazo</th>
+        <th style="width:14%;">Nivel Riesgo</th>
+        <th style="width:28%;">Postura / Mitigación Telat</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Stack Kustomer + Confluence</strong></td>
+        <td>CRM Kustomer (incl. AI), Confluence, Backoffice y QA interno.</td>
+        <td><span class="badge b-info">POR CONFIRMAR</span></td>
+        <td>Pregunta D1: confirmar que Aplazo provee y fondea todas las licencias y accesos SSO/VPN.</td>
+      </tr>
+      <tr>
+        <td><strong>Seguridad y PCI DSS</strong></td>
+        <td>ISO 27001, SOC 2, PCI DSS, COPC, pentest, LFPDPPP, clean desk, cero celulares.</td>
+        <td><span class="badge b-crit">CRÍTICO</span></td>
+        <td>Política estricta <strong>Zero-Payment-Data</strong> (agentes no capturan PAN/CVV/CLABE) para quedar fuera de alcance PCI DSS; respaldo con ISO 27001/22301/18295-1.</td>
+      </tr>
+      <tr>
+        <td><strong>Regulatorio (CONDUSEF)</strong></td>
+        <td>Enrutamiento de quejas CONDUSEF y reglas REDECO si aplica.</td>
+        <td><span class="badge b-med">MEDIO</span></td>
+        <td>Pregunta D5: solicitar flujos y SLAs estatutarios desde Día 1 para embeber en Kustomer.</td>
+      </tr>
+      <tr>
+        <td><strong>Modelo Comercial (MXN)</strong></td>
+        <td>Hora productiva, por contacto resuelto, tiers, overtime y variable por KPI.</td>
+        <td><span class="badge b-ok">ALINEADO</span></td>
+        <td>Piloto por <strong>Hora Agente Productiva</strong> (previsibilidad ante 34% reembolsos) con transición opcional a <em>per-solved-contact</em> y ±3%–5% at-risk/bonus.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <strong>Resumen de las 28 Preguntas de Aclaración (preparadas 27-Nov, pendientes de envío):</strong> Cubren <strong>Bloque A</strong> (límite 10 págs + apéndices, solicitud de curvas 30-min/AHT/scorecards en A2, fechas '27, checklist site visit), <strong>Bloque B</strong> (piloto 35% / 17 agentes, split consumidor/comercio, exclusión de voz/email, lock de 30 días para Hot Sale/Buen Fin), <strong>Bloque C</strong> (AHT y concurrencia por canal en C1, fórmulas exactas de Kustomer en C2, causas de escalación incompleta), <strong>Bloque D</strong> (licencias, AI QA, modalidad 100% on-site, ISO 18295-1, Zero-Payment-Data y redacción automática de fotos de tarjetas en WhatsApp) y <strong>Bloque E</strong> (tarifa por hora productiva, facturación de training/nesting y esquema simétrico de penalidad/bono).
+  </div>
+
+  <div class="footer">
+    <span>Telat Group · Uso Interno (Confidencial)</span>
+    <span>Generado: 01 de diciembre de 2026 · Fuentes: RFP Aplazo (25-nov) + Questions (27-nov)</span>
+  </div>
+
+</div>
+</body>
+</html>
