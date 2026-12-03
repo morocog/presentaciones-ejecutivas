@@ -46,7 +46,7 @@
 | **Telefonía y Discador** | Marcación manual, progresiva y predictiva; IVR inbound; reglas de reintento y callback | Cubierto con infraestructura actual (N2A / plataforma Telat); definir si se usa número actual de MSF y factibilidad de máscara Caller ID MSF |
 | **Integración API (Bienvenida in situ)** | Integración del sistema de marcado con **CiviCRM** vía APIs | **Riesgo medio:** requiere validar documentación API de CiviCRM y alcance de desarrollo/webhook antes del 07-dic |
 | **Grabación y Reportes** | Grabaciones filtrables (campaña, agente, teléfono, fecha, ID); exportación CSV/XLSX; diccionario de campos; acceso en tiempo real | Cubierto; definir retención y política de entrega/borrado al cierre |
-| **Seguridad y PCI DSS** | Datos personales y financieros de donantes; **"preferiblemente contar con Certificación de PCI"** | **Brecha crítica a declarar con transparencia:** si Telat no captura/procesa PAN directamente (todo queda en CiviCRM o liga tokenizada de MSF), documentar alcance SAQ/controles sin almacenar datos de tarjeta en telefonía/grabaciones (pausa de grabación en datos sensibles) |
+| **Seguridad y PCI DSS** | Datos personales y financieros de donantes; **"preferiblemente contar con Certificación de PCI"** | **Cubierto (Telat cuenta con certificación PCI-DSS v4.0 vigente):** confirmar con MSF el flujo de captura (CiviCRM, pasarela/liga tokenizada o voz con DTMF/pausa de grabación) |
 
 ---
 
@@ -66,5 +66,5 @@
 
 1. **Modelo de cobro:** ¿Cotizaremos tarifa fija mensual por posición dedicada (3 fijos + tarifa por hora/posición estacional) + bolsa de minutos/telefonía, o tarifa *all-in*?
 2. **Zenvia y CiviCRM:** Confirmar con MSF si las licencias de CiviCRM y Zenvia las aporta el cliente.
-3. **PCI DSS:** Confirmar que no se capturan datos de tarjeta en voz/grabación (o pausa automática) y qué controles documentados entregará TI/Seguridad.
+3. **Flujo de datos de tarjeta (PCI-DSS v4.0):** Confirmar con MSF si el registro del medio de pago se hace en CiviCRM, pasarela/liga tokenizada o voz con DTMF/pausa automática de grabación.
 4. **Sede operativa:** Declarar cobertura en CDMX (Insurgentes Sur y calle Monterrey #149 en Col. Roma) / Cd. Juárez / El Paso según aplique.
